@@ -1,149 +1,261 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MathQuest - Petualangan Matematika Seru</title>
-    <style>
-        /* CSS Dasar & Tema Warna MathQuest */
-        :root {
-            --primary-blue: #1E3A8A;
-            --secondary-blue: #2563EB;
-            --light-blue: #60A5FA;
-            --accent-orange: #FB923C;
-            --text-dark: #1F2937;
-            --bg-light: #F3F4F6;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MathQuest - Petualangan Matematika Seru</title>
+<meta name="description" content="Belajar matematika jadi petualangan bersama Nara. Untuk Kelas 1 SD hingga 9 SMP. Unduh gratis di Google Play.">
+<meta property="og:title" content="MathQuest - Petualangan Matematika Seru">
+<meta property="og:description" content="Belajar matematika jadi petualangan bersama Nara. Untuk Kelas 1 SD hingga 9 SMP.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14245C; --navy-2:#0F1C4A; --blue:#2F6BFF; --sky:#DCE8FF; --sun:#FFC93C; --coral:#FF6B5B; --mint:#35C9A0;
+  --paper:#F7F9FF; --ink:#1B2447; --muted:#55608A;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Nunito','Segoe UI',Tahoma,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:'Baloo 2','Segoe UI',sans-serif;line-height:1.1;margin:0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.svg-defs{position:absolute;width:0;height:0}
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            line-height: 1.6;
-        }
+/* ===== TOMBOL GOOGLE PLAY ===== */
+.play{display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;text-decoration:none;border:1.5px solid #A6A6A6;border-radius:14px;padding:9px 24px 9px 14px;box-shadow:0 7px 0 rgba(0,0,0,.3);transition:transform .12s,box-shadow .12s}
+.play:hover{transform:translateY(3px);box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.play:active{transform:translateY(7px);box-shadow:0 0 0 rgba(0,0,0,.3)}
+.play svg{width:36px;height:36px;flex:none}
+.play small{display:block;font-size:.74rem;font-weight:600;line-height:1.1;letter-spacing:.02em}
+.play b{display:block;font-family:'Baloo 2',sans-serif;font-size:1.5rem;font-weight:700;line-height:1.05}
+.play.sm{padding:6px 16px 6px 10px;border-radius:11px;box-shadow:none}
+.play.sm:hover,.play.sm:active{transform:none;box-shadow:none;background:#1a1a1a}
+.play.sm svg{width:24px;height:24px}
+.play.sm small{font-size:.6rem}
+.play.sm b{font-size:1.02rem}
 
-        /* Bagian Atas (Hero) */
-        header {
-            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue), var(--light-blue));
-            color: white;
-            text-align: center;
-            padding: 80px 20px;
-            border-bottom-left-radius: 40px;
-            border-bottom-right-radius: 40px;
-        }
+/* ===== HERO ===== */
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:0 0 56px 56px;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.5px);background-size:26px 26px}
+.nav{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.6rem;color:#fff;text-decoration:none}
+.brand i{width:40px;height:40px;border-radius:12px;background:var(--sun);color:var(--navy);display:grid;place-items:center;font-style:normal;font-size:1.7rem;transform:rotate(-8deg)}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-links a.t{color:#CBD7FF;text-decoration:none;font-weight:700}
+.nav-links a.t:hover{color:#fff}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center;padding:34px 0 96px}
+.pill{display:inline-block;background:rgba(255,201,60,.16);color:var(--sun);font-weight:700;border-radius:99px;padding:6px 16px;font-size:.95rem;margin-bottom:18px}
+.hero h1{font-size:clamp(3rem,7.4vw,5.2rem);font-weight:800;letter-spacing:-.5px}
+.hero h1 span{display:block;color:var(--sun)}
+.hero p.sub{font-size:1.18rem;color:#CBD7FF;max-width:29em;margin:20px 0 30px}
+.cta-note{margin:18px 0 0;color:#AFC0F5;font-size:.95rem}
+.sym{position:absolute;font-family:'Baloo 2',sans-serif;font-weight:800;line-height:1;user-select:none;z-index:1;pointer-events:none}
+.s1{font-size:16rem;color:#22377F;left:-40px;top:60px}
+.s2{font-size:9rem;color:var(--coral);right:3%;top:90px;opacity:.9;animation:bob 6s ease-in-out infinite}
+.s3{font-size:6rem;color:var(--mint);left:46%;top:96px;opacity:.9;animation:bob 7s ease-in-out -2s infinite}
+.s4{font-size:6.5rem;color:var(--sun);right:40%;bottom:10px;opacity:.9;animation:bob 8s ease-in-out -4s infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(6deg)}}
 
-        header h1 { font-size: 3rem; margin-bottom: 10px; font-weight: 800; }
-        header p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 30px auto; color: #E0E7FF; }
+.phones{position:relative;height:470px}
+.phones img{position:absolute;width:min(230px,44vw);border-radius:32px;border:8px solid #0B1540;background:#0B1540;box-shadow:0 26px 44px rgba(0,0,0,.4)}
+.phones .p1{left:2%;top:10px;transform:rotate(-7deg);z-index:2}
+.phones .p2{right:2%;top:60px;transform:rotate(6deg)}
 
-        /* Tombol Play Store */
-        .btn-playstore {
-            display: inline-block;
-            background-color: var(--accent-orange);
-            color: white;
-            padding: 15px 30px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            text-decoration: none;
-            border-radius: 50px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-            transition: transform 0.2s;
-        }
-        .btn-playstore:hover { transform: scale(1.05); background-color: #F97316; }
+/* ===== PETA KELAS ===== */
+section{padding:84px 0 0}
+.title{font-size:clamp(2rem,4.4vw,2.8rem);color:var(--navy);font-weight:800;margin-bottom:10px}
+.lead{color:var(--muted);max-width:36em;margin:0 0 38px;font-size:1.08rem}
+.levels{display:grid;grid-template-columns:6fr 3fr;gap:26px}
+.grp{position:relative}
+.row{display:flex;justify-content:space-between;position:relative}
+.row::before{content:"";position:absolute;left:5%;right:5%;top:30px;border-top:4px dashed #B8C8F0;z-index:0}
+.lv{position:relative;z-index:1;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.6rem;border:4px solid var(--navy);box-shadow:0 5px 0 var(--navy)}
+.sd .lv{background:var(--sun);color:var(--navy)}
+.smp .lv{background:var(--blue);color:#fff}
+.grp h3{margin-top:22px;font-size:1.15rem;color:var(--navy)}
+.grp p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
 
-        /* Container Umum */
-        .container { max-width: 1000px; margin: 60px auto; padding: 0 20px; }
-        .section-title { text-align: center; font-size: 2rem; color: var(--primary-blue); margin-bottom: 40px; }
+/* ===== FITUR ===== */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.f{padding:32px 28px;border-radius:30px;position:relative;overflow:hidden}
+.f .e{width:68px;height:68px;border-radius:22px;background:#fff;display:grid;place-items:center;font-size:2.1rem;margin-bottom:16px;box-shadow:0 5px 0 rgba(20,36,92,.12)}
+.f h3{font-size:1.5rem;margin-bottom:8px}
+.f p{margin:0;color:var(--ink)}
+.f1{background:var(--sky)} .f2{background:#FFF1C4;transform:translateY(16px)} .f3{background:#D5F5EA}
+.f1 h3{color:var(--blue)} .f2 h3{color:#B26B00} .f3 h3{color:#0C8A68}
+.f::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.55)}
 
-        /* Grid Fitur */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-        .feature-card {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            text-align: center;
-        }
-        .feature-card h3 { color: var(--secondary-blue); margin-top: 15px; }
+/* ===== TAMPILAN ===== */
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+.shot{margin:0;text-align:center}
+.shot img{width:100%;max-width:250px;border-radius:30px;border:7px solid var(--navy);background:var(--sky);box-shadow:0 18px 32px rgba(20,36,92,.22)}
+.shot:nth-child(2){margin-top:34px}
+.shot figcaption{margin-top:16px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:1.2rem;color:var(--navy)}
+.shot figcaption span{display:block;font-family:'Nunito',sans-serif;font-weight:600;font-size:.92rem;color:var(--muted)}
 
-        /* Bagian Tangkapan Layar (Mockup) */
-        .screenshot-section {
-            text-align: center;
-            padding: 40px 20px;
-        }
-        .screenshot-img {
-            width: 250px;
-            border-radius: 20px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-            margin: 10px;
-            border: 4px solid #fff;
-        }
+/* ===== AJAKAN UNDUH ===== */
+.cta{background:var(--sun);border-radius:40px;padding:54px 30px;text-align:center;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(2rem,4.6vw,3.1rem);color:var(--navy);font-weight:800;position:relative;z-index:1}
+.cta p{color:#5C4A10;margin:10px auto 28px;max-width:30em;font-weight:600;position:relative;z-index:1}
+.cta .play{position:relative;z-index:1}
+.cta .sym{color:rgba(20,36,92,.09)}
+.c1{font-size:11rem;left:3%;top:-20px}
+.c2{font-size:10rem;right:4%;bottom:-30px}
 
-        /* Footer */
-        footer {
-            background-color: var(--primary-blue);
-            color: white;
-            text-align: center;
-            padding: 20px;
-            margin-top: 60px;
-        }
-        footer a { color: var(--accent-orange); text-decoration: none; font-weight: bold; }
-    </style>
+footer{margin-top:84px;background:var(--navy);color:#CBD7FF;text-align:center;padding:30px 20px}
+footer p{margin:4px 0}
+footer a{color:var(--sun);font-weight:700;text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+@media(max-width:860px){
+  .hero{border-radius:0 0 36px 36px}
+  .hero-grid{grid-template-columns:1fr;padding:18px 0 70px}
+  .phones{height:400px;max-width:420px;margin:10px auto 0;width:100%}
+  .s1{font-size:11rem}.s3{display:none}
+  .nav-links a.t{display:none}
+  .levels{grid-template-columns:1fr}
+  .f2{transform:none}
+  .shots{display:flex;overflow-x:auto;gap:20px;padding:6px 4px 26px;scroll-snap-type:x mandatory}
+  .shot{flex:none;width:220px;scroll-snap-align:center}
+  .shot:nth-child(2){margin-top:0}
+  .lv{width:46px;height:46px;font-size:1.3rem;border-width:3px;box-shadow:0 4px 0 var(--navy)}
+  .row::before{top:23px}
+}
+@media(max-width:480px){
+  .hero h1{font-size:2.7rem}
+  .phones{height:340px}
+  .phones img{width:42vw}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .sym{animation:none!important}
+  .play,.play:hover,.play:active{transition:none}
+}
+</style>
 </head>
 <body>
 
-    <!-- BAGIAN ATAS -->
-    <header>
-        <h1>MathQuest</h1>
-        <p>Belajar Matematika Jadi Petualangan Seru! Temani Nara menjelajahi dunia angka, bentuk, dan teka-teki untuk Kelas 1 SD hingga 9 SMP.</p>
-        <!-- ARAHKAN KE COMING-SOON.HTML SEBELUM RILIS DI PLAY STORE -->
-        <a href="coming-soon.html" class="btn-playstore">🎮 Unduh Gratis di Google Play</a>
-    </header>
+<!-- Logo Google Play (dipakai ulang) -->
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <symbol id="gplay" viewBox="0 0 512 512">
+    <path fill="#00A0FF" d="M70 30 L70 482 L250 256 Z"/>
+    <path fill="#00E676" d="M70 30 L306 170 L250 256 Z"/>
+    <path fill="#FF3A44" d="M70 482 L306 342 L250 256 Z"/>
+    <path fill="#FFD500" d="M250 256 L306 170 L450 256 L306 342 Z"/>
+  </symbol>
+</svg>
 
-    <!-- FITUR UNGGULAN -->
-    <div class="container">
-        <h2 class="section-title">Kenapa Memilih MathQuest?</h2>
-        <div class="features-grid">
-            <div class="feature-card">
-                <h1>📚</h1>
-                <h3>Kurikulum Lengkap</h3>
-                <p>Materi selaras Kurikulum Merdeka untuk Kelas 1 SD hingga Kelas 9 SMP.</p>
-            </div>
-            <div class="feature-card">
-                <h1>🏆</h1>
-                <h3>Sistem Penghargaan</h3>
-                <p>Kumpulkan bintang, XP, dan lencana eksklusif untuk memotivasi belajar anak.</p>
-            </div>
-            <div class="feature-card">
-                <h1>🚫</h1>
-                <h3>Bebas Iklan (Premium)</h3>
-                <p>Fokus penuh pada petualangan tanpa gangguan iklan dengan pembelian satu kali.</p>
-            </div>
-        </div>
+<header class="hero">
+  <div class="sym s1" aria-hidden="true">+</div>
+  <div class="sym s2" aria-hidden="true">×</div>
+  <div class="sym s3" aria-hidden="true">÷</div>
+  <div class="sym s4" aria-hidden="true">π</div>
+
+  <div class="wrap">
+    <nav class="nav" aria-label="Navigasi utama">
+      <a class="brand" href="#"><i aria-hidden="true">∑</i>MathQuest</a>
+      <div class="nav-links">
+        <a class="t" href="#kelas">Jenjang</a>
+        <a class="t" href="#fitur">Fitur</a>
+        <a class="t" href="#tampilan">Tampilan</a>
+        <a class="play sm" href="https://play.google.com/store/apps/details?id=com.mathquest.edu" target="_blank" rel="noopener" aria-label="Unduh MathQuest di Google Play">
+          <svg aria-hidden="true"><use href="#gplay"/></svg>
+          <span><small>Unduh di</small><b>Google Play</b></span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="hero-grid">
+      <div>
+        <span class="pill">Kelas 1 SD sampai 9 SMP</span>
+        <h1>MathQuest <span>bersama Nara</span></h1>
+        <p class="sub">Jelajahi dunia angka, bentuk, dan teka-teki. Belajar matematika jadi petualangan yang seru, bukan beban.</p>
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.mathquest.edu" target="_blank" rel="noopener" aria-label="Unduh gratis MathQuest di Google Play">
+          <svg aria-hidden="true"><use href="#gplay"/></svg>
+          <span><small>Unduh gratis di</small><b>Google Play</b></span>
+        </a>
+        <p class="cta-note">Gratis diunduh. Tersedia untuk Android.</p>
+      </div>
+      <div class="phones">
+        <img class="p1" src="Beranda.jpeg" alt="Tampilan beranda MathQuest">
+        <img class="p2" src="Kuis.jpeg" alt="Tampilan kuis MathQuest">
+      </div>
     </div>
+  </div>
+</header>
 
-    <!-- TANGKAPAN LAYAR APLIKASI -->
-    <div class="screenshot-section">
-        <h2 class="section-title">Intip Keseruannya!</h2>
-        
-        <div>
-            <!-- gambar screenshot dari HP di sini -->
-            <img src="Beranda.jpeg" alt="Beranda" class="screenshot-img">
-            <img src="Profil.jpeg" alt="Profil" class="screenshot-img">
-            <img src="Kuis.jpeg" alt="Kuis" class="screenshot-img">
+<main>
+<section id="kelas">
+  <div class="wrap">
+    <h2 class="title">Satu aplikasi, sembilan kelas</h2>
+    <p class="lead">Materi tumbuh bersama anak, dari berhitung dasar di SD sampai aljabar dan geometri di SMP.</p>
+    <div class="levels">
+      <div class="grp sd">
+        <div class="row" aria-label="Kelas 1 sampai 6">
+          <span class="lv">1</span><span class="lv">2</span><span class="lv">3</span><span class="lv">4</span><span class="lv">5</span><span class="lv">6</span>
         </div>
+        <h3>Sekolah Dasar</h3>
+        <p>Kelas 1 sampai 6</p>
+      </div>
+      <div class="grp smp">
+        <div class="row" aria-label="Kelas 7 sampai 9">
+          <span class="lv">7</span><span class="lv">8</span><span class="lv">9</span>
+        </div>
+        <h3>Sekolah Menengah Pertama</h3>
+        <p>Kelas 7 sampai 9</p>
+      </div>
     </div>
+  </div>
+</section>
 
-    <!-- FOOTER -->
-    <footer>
-        <p>&copy; 2026 MathQuest. Hak Cipta Dilindungi.</p>
-        <p><a href="privacy.html">Kebijakan Privasi</a> | <a href="mailto:mathquest93@gmail.com">Hubungi Kami</a></p>
-    </footer>
+<section id="fitur">
+  <div class="wrap">
+    <h2 class="title">Kenapa memilih MathQuest?</h2>
+    <p class="lead">Dibuat agar anak mau belajar sendiri, dan orang tua tenang.</p>
+    <div class="features">
+      <div class="f f1"><span class="e" aria-hidden="true">📚</span><h3>Kurikulum lengkap</h3><p>Materi selaras Kurikulum Merdeka untuk Kelas 1 SD hingga Kelas 9 SMP.</p></div>
+      <div class="f f2"><span class="e" aria-hidden="true">🏆</span><h3>Sistem penghargaan</h3><p>Kumpulkan bintang, XP, dan lencana eksklusif untuk memotivasi belajar anak.</p></div>
+      <div class="f f3"><span class="e" aria-hidden="true">🚫</span><h3>Bebas iklan (Premium)</h3><p>Fokus penuh pada petualangan tanpa iklan, cukup sekali bayar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tampilan">
+  <div class="wrap">
+    <h2 class="title">Intip keseruannya</h2>
+    <p class="lead">Tampilan ramah anak dengan warna cerah dan navigasi yang mudah.</p>
+    <div class="shots">
+      <figure class="shot"><img src="Beranda.jpeg" alt="Beranda MathQuest" loading="lazy"><figcaption>Beranda<span>Pilih petualanganmu</span></figcaption></figure>
+      <figure class="shot"><img src="Kuis.jpeg" alt="Kuis MathQuest" loading="lazy"><figcaption>Kuis<span>Jawab soal, raih bintang</span></figcaption></figure>
+      <figure class="shot"><img src="Profil.jpeg" alt="Profil MathQuest" loading="lazy"><figcaption>Profil<span>Pantau XP dan lencana</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <div class="sym c1" aria-hidden="true">+</div>
+      <div class="sym c2" aria-hidden="true">×</div>
+      <h2>Siap berpetualang bersama Nara?</h2>
+      <p>Unduh MathQuest sekarang dan mulai misi pertama hari ini.</p>
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.mathquest.edu" target="_blank" rel="noopener" aria-label="Unduh gratis MathQuest di Google Play">
+        <svg aria-hidden="true"><use href="#gplay"/></svg>
+        <span><small>Unduh gratis di</small><b>Google Play</b></span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>&copy; 2026 MathQuest. Hak Cipta Dilindungi.</p>
+  <p><a href="privacy.html">Kebijakan Privasi</a> | <a href="mailto:mathquest93@gmail.com">Hubungi Kami</a></p>
+  <p style="font-size:.8rem;opacity:.7">Google Play dan logo Google Play adalah merek dagang Google LLC.</p>
+</footer>
 
 </body>
 </html>
